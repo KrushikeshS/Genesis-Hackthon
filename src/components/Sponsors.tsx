@@ -22,60 +22,50 @@ export const Sponsors = () => {
   }, []);
 
   const currentSponsors = [
-    { name: "Gemini", category: "Title Sponsor" },
-    { name: "Interview Buddy", category: "Gold Sponsor" },
-    { name: "Unstop", category: "Platform Partner" },
-    { name: "Give My Certificate", category: "Certificate Partner" },
+    { name: "Gemini", tier: "Title Sponsor" },
+    { name: "Interview Buddy", tier: "Gold Sponsor" },
+    { name: "Unstop", tier: "Platform Partner" },
+    { name: "Give My Certificate", tier: "Certificate Partner" },
   ];
 
-  const pastSponsors = [
-    { name: "GeeksforGeeks", category: "Past Sponsor" },
-    { name: "Scrimba", category: "Past Sponsor" },
-    { name: "Network Marvels", category: "Past Sponsor" },
-  ];
+  const pastSponsors = ["GeeksforGeeks", "Scrimba", "Network Marvels"];
 
   return (
-    <section ref={sectionRef} className="py-20 px-4 relative overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 rounded-full blur-3xl opacity-20" />
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Section Title */}
-        <div className="text-center mb-16 reveal">
-          <h2 className="text-5xl md:text-7xl font-black mb-6 text-gradient">
-            Our Sponsors
+    <section ref={sectionRef} className="py-32 px-4">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="text-center mb-20 reveal">
+          <div className="inline-block px-4 py-2 bg-gray-100 rounded-full mb-6">
+            <span className="text-sm font-medium text-gray-700">Our Partners</span>
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
+            Backed by the best
           </h2>
-          <p className="text-xl text-foreground/70">
-            Powered by industry leaders and innovators
+          <p className="text-xl text-gray-600 font-light">
+            In collaboration with industry leaders
           </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mt-6" />
         </div>
 
         {/* Current Sponsors */}
         <div className="mb-20 reveal">
-          <h3 className="text-3xl font-bold text-center mb-10 text-secondary">
-            2024 Sponsors
+          <h3 className="text-2xl font-bold text-gray-900 mb-10 text-center">
+            2024-2025 Sponsors
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {currentSponsors.map((sponsor, index) => (
               <div
                 key={index}
-                className="glass p-8 rounded-2xl hover:scale-105 transition-all duration-300 group hover:bg-primary/5 animate-scale-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="bg-white p-8 rounded-2xl shadow-premium hover-lift transition-smooth flex flex-col items-center justify-center text-center min-h-[200px]"
               >
-                <div className="aspect-square flex items-center justify-center mb-4">
-                  <div className="w-full h-full bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl flex items-center justify-center group-hover:from-primary/30 group-hover:to-secondary/30 transition-all">
-                    <span className="text-4xl font-black text-gradient">
-                      {sponsor.name.charAt(0)}
-                    </span>
-                  </div>
+                <div className="w-20 h-20 bg-gray-100 rounded-2xl mb-4 flex items-center justify-center">
+                  <span className="text-3xl font-black text-gray-900">
+                    {sponsor.name.charAt(0)}
+                  </span>
                 </div>
-                <h4 className="text-lg font-bold text-center mb-1 text-foreground">
+                <h4 className="text-lg font-bold text-gray-900 mb-2">
                   {sponsor.name}
                 </h4>
-                <p className="text-sm text-center text-muted-foreground">
-                  {sponsor.category}
-                </p>
+                <p className="text-sm text-gray-500">{sponsor.tier}</p>
               </div>
             ))}
           </div>
@@ -83,35 +73,34 @@ export const Sponsors = () => {
 
         {/* Past Sponsors */}
         <div className="reveal">
-          <h3 className="text-2xl font-bold text-center mb-8 text-foreground/70">
+          <h3 className="text-xl font-semibold text-gray-600 mb-8 text-center">
             Past Supporters
           </h3>
           <div className="flex flex-wrap justify-center gap-6">
             {pastSponsors.map((sponsor, index) => (
               <div
                 key={index}
-                className="glass px-8 py-4 rounded-xl hover:scale-105 transition-all duration-300 animate-scale-in"
-                style={{ animationDelay: `${index * 0.1 + 0.4}s` }}
+                className="px-8 py-4 bg-gray-50 rounded-xl border border-gray-200 hover-lift transition-smooth"
               >
-                <p className="text-lg font-semibold text-foreground/80">
-                  {sponsor.name}
-                </p>
+                <span className="text-base font-medium text-gray-700">
+                  {sponsor}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Become a Sponsor CTA */}
-        <div className="mt-16 reveal">
-          <div className="glass p-10 rounded-3xl text-center border border-primary/20 hover:border-primary/40 transition-all">
-            <h3 className="text-3xl font-bold mb-4 text-gradient">
-              Want to Sponsor?
+        {/* Sponsor CTA */}
+        <div className="mt-20 text-center reveal">
+          <div className="inline-block bg-gray-50 rounded-2xl p-12 shadow-premium">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">
+              Interested in sponsoring?
             </h3>
-            <p className="text-lg text-foreground/70 mb-6 max-w-2xl mx-auto">
-              Join us in empowering the next generation of innovators and be part of something extraordinary
+            <p className="text-gray-600 mb-6 max-w-md mx-auto">
+              Partner with us to empower the next generation of innovators
             </p>
-            <button className="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-foreground font-bold rounded-full hover:scale-105 transition-all glow-box">
-              Get in Touch
+            <button className="px-8 py-4 bg-black text-white font-semibold rounded-xl hover-lift hover:shadow-premium-lg transition-smooth">
+              Become a Sponsor
             </button>
           </div>
         </div>

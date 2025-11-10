@@ -21,91 +21,71 @@ export const About = () => {
     return () => observer.disconnect();
   }, []);
 
+  const features = [
+    {
+      title: "Problem Statements",
+      description: "Real-world challenges from industry leaders that push the boundaries of innovation",
+    },
+    {
+      title: "Mentorship",
+      description: "Guidance from experienced professionals and technical experts throughout the event",
+    },
+    {
+      title: "Networking",
+      description: "Connect with like-minded innovators, sponsors, and potential collaborators",
+    },
+    {
+      title: "Prizes & Recognition",
+      description: "Compete for substantial prizes and recognition from leading tech companies",
+    },
+  ];
+
   return (
-    <section ref={sectionRef} className="py-20 px-4 relative">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Title */}
-        <div className="text-center mb-16 reveal">
-          <h2 className="text-5xl md:text-7xl font-black mb-6 text-gradient">
-            About GENESIS
+    <section ref={sectionRef} className="py-32 px-4 bg-gray-50">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="max-w-3xl mb-20 reveal">
+          <div className="inline-block px-4 py-2 bg-white rounded-full mb-6 shadow-premium">
+            <span className="text-sm font-medium text-gray-700">About the Event</span>
+          </div>
+          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 text-balance">
+            Where innovation meets excellence
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full" />
+          <p className="text-xl text-gray-600 font-light text-balance">
+            GENESIS is a 30-hour intensive hackathon held at VESIT campus. 
+            Participants receive carefully crafted problem statements and must 
+            create innovative solutions that exceed expectations.
+          </p>
         </div>
 
-        {/* Main Content */}
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Description */}
-          <div className="space-y-6 reveal">
-            <div className="glass p-8 rounded-3xl border border-primary/20">
-              <h3 className="text-3xl font-bold mb-4 text-gradient">
-                The Challenge
+        {/* Features Grid */}
+        <div className="grid md:grid-cols-2 gap-8 reveal">
+          {features.map((feature, index) => (
+            <div
+              key={index}
+              className="bg-white p-8 rounded-2xl shadow-premium hover-lift transition-smooth"
+            >
+              <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                {feature.title}
               </h3>
-              <p className="text-lg text-foreground/80 leading-relaxed mb-4">
-                GENESIS is a <span className="text-primary font-semibold">30-hour intensive hackathon</span> where
-                participants receive problem statements that describe the requirements of applications to be built.
-              </p>
-              <p className="text-lg text-foreground/80 leading-relaxed">
-                Your mission? Create innovative solutions that not only satisfy but{" "}
-                <span className="text-secondary font-semibold">exceed expectations</span>.
+              <p className="text-gray-600 leading-relaxed">
+                {feature.description}
               </p>
             </div>
-          </div>
-
-          {/* Right Column - Features */}
-          <div className="space-y-4 reveal">
-            <div className="glass p-6 rounded-2xl border-l-4 border-primary hover:bg-primary/5 transition-all duration-300 hover:scale-105">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">🚀</span>
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold mb-2">Innovation First</h4>
-                  <p className="text-foreground/70">
-                    Push boundaries with cutting-edge solutions that challenge the status quo
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="glass p-6 rounded-2xl border-l-4 border-secondary hover:bg-secondary/5 transition-all duration-300 hover:scale-105">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">🏢</span>
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold mb-2">Offline Experience</h4>
-                  <p className="text-foreground/70">
-                    Conducted at VESIT campus for immersive, collaborative development
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="glass p-6 rounded-2xl border-l-4 border-accent hover:bg-accent/5 transition-all duration-300 hover:scale-105">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
-                  <span className="text-2xl">⚡</span>
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold mb-2">Real-World Problems</h4>
-                  <p className="text-foreground/70">
-                    Tackle actual challenges that make a difference in people's lives
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
 
-        {/* Bottom Stats */}
-        <div className="mt-16 reveal">
-          <div className="glass p-8 rounded-3xl text-center">
-            <p className="text-2xl md:text-3xl font-light text-foreground/90 leading-relaxed">
-              Join hundreds of innovators in a{" "}
-              <span className="text-gradient font-bold">mind-bending journey</span> of
-              creativity, collaboration, and cutting-edge development.
-            </p>
-          </div>
+        {/* Call to Action */}
+        <div className="mt-20 bg-black rounded-3xl p-12 md:p-16 text-center reveal">
+          <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 text-balance">
+            Ready to build the future?
+          </h3>
+          <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto text-balance">
+            Join us for an unforgettable experience of innovation, collaboration, and creation.
+          </p>
+          <button className="px-8 py-4 bg-white text-black font-semibold rounded-xl hover-lift hover:shadow-premium-lg transition-smooth">
+            Register for Genesis
+          </button>
         </div>
       </div>
     </section>

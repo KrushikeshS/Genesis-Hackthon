@@ -1,76 +1,101 @@
 export const Footer = () => {
+  const links = {
+    event: [
+      { name: "About", href: "#about" },
+      { name: "Schedule", href: "#schedule" },
+      { name: "Sponsors", href: "#sponsors" },
+      { name: "FAQ", href: "#faq" },
+    ],
+    resources: [
+      { name: "Previous Events", href: "#" },
+      { name: "Code of Conduct", href: "#" },
+      { name: "Contact Us", href: "#" },
+    ],
+  };
+
   const socialLinks = [
-    { name: "Twitter", icon: "𝕏", url: "#" },
-    { name: "LinkedIn", icon: "in", url: "#" },
-    { name: "Instagram", icon: "📷", url: "#" },
-    { name: "Discord", icon: "💬", url: "#" },
+    { name: "Twitter", href: "#", icon: "𝕏" },
+    { name: "LinkedIn", href: "#", icon: "in" },
+    { name: "Instagram", href: "#", icon: "IG" },
   ];
 
   return (
-    <footer className="relative py-12 px-4 border-t border-border/50">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+    <footer className="bg-white border-t border-gray-200 py-16 px-4">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Footer Content */}
+        <div className="grid md:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
-          <div>
-            <h3 className="text-3xl font-black text-gradient mb-4">GENESIS</h3>
-            <p className="text-foreground/70">
-              30 hours of pure innovation at VESIT campus
+          <div className="md:col-span-2">
+            <h3 className="text-3xl font-black text-gray-900 mb-4">GENESIS</h3>
+            <p className="text-gray-600 mb-6 max-w-md">
+              A 30-hour hackathon at VESIT campus where extraordinary ideas come to life.
             </p>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <a href="#about" className="text-foreground/70 hover:text-primary transition-colors">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#sponsors" className="text-foreground/70 hover:text-primary transition-colors">
-                  Sponsors
-                </a>
-              </li>
-              <li>
-                <a href="#faq" className="text-foreground/70 hover:text-primary transition-colors">
-                  FAQ
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="text-foreground/70 hover:text-primary transition-colors">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-4 text-foreground">Follow Us</h4>
             <div className="flex gap-4">
               {socialLinks.map((social) => (
                 <a
                   key={social.name}
-                  href={social.url}
-                  className="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-primary/20 transition-all hover:scale-110 glow-box"
+                  href={social.href}
+                  className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-gray-200 transition-smooth text-gray-700 font-semibold"
                   aria-label={social.name}
                 >
-                  <span className="text-xl">{social.icon}</span>
+                  {social.icon}
                 </a>
               ))}
             </div>
           </div>
+
+          {/* Event Links */}
+          <div>
+            <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">
+              Event
+            </h4>
+            <ul className="space-y-3">
+              {links.event.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-gray-600 hover:text-gray-900 transition-smooth"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">
+              Resources
+            </h4>
+            <ul className="space-y-3">
+              {links.resources.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-gray-600 hover:text-gray-900 transition-smooth"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border/50 text-center">
-          <p className="text-foreground/60">
-            © 2024 GENESIS Hackathon. All rights reserved.
+        <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-gray-600">
+            © 2024 GENESIS Hackathon. Organized by VESIT.
           </p>
-          <p className="text-sm text-foreground/40 mt-2">
-            Organized by VESIT | Powered by Innovation
-          </p>
+          <div className="flex gap-6 text-sm text-gray-600">
+            <a href="#" className="hover:text-gray-900 transition-smooth">
+              Privacy Policy
+            </a>
+            <a href="#" className="hover:text-gray-900 transition-smooth">
+              Terms of Service
+            </a>
+          </div>
         </div>
       </div>
     </footer>
