@@ -49,7 +49,7 @@ export const Sponsors = () => {
         {/* Current Sponsors */}
         <div className="mb-20 reveal">
           <h3 className="text-2xl font-bold text-gray-900 mb-10 text-center">
-            2024-2025 Sponsors
+            2026 Sponsors
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {currentSponsors.map((sponsor, index) => (
@@ -74,7 +74,7 @@ export const Sponsors = () => {
         {/* Past Sponsors */}
         <div className="reveal">
           <h3 className="text-xl font-semibold text-gray-600 mb-8 text-center">
-            Past Supporters
+            2025 Supporters
           </h3>
           <div className="flex flex-wrap justify-center gap-6">
             {pastSponsors.map((sponsor, index) => (

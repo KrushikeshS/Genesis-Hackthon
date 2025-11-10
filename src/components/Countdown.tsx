@@ -9,7 +9,7 @@ export const Countdown = () => {
   });
 
   useEffect(() => {
-    const targetDate = new Date("2025-03-15T00:00:00").getTime();
+    const targetDate = new Date("2026-02-06T00:00:00").getTime();
 
     const interval = setInterval(() => {
       const now = new Date().getTime();
@@ -52,7 +52,7 @@ export const Countdown = () => {
           The countdown begins
         </h2>
         <p className="text-xl text-gray-600 mb-16 font-light">
-          Genesis 2025 starts in
+          Genesis 2026 starts in
         </p>
 
         <div className="flex justify-center gap-4 md:gap-8 mb-16">
